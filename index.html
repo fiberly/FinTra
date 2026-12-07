@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTra</title>
+  <style>
+    html, body {
+      overflow-x: hidden;
+      overflow-y: auto;
+      background-image: url("./background/background.JPG"); 
+      overscroll-behavior: none;
+    }
+    
+   body { 
+    background-color: azure;
+    
+    background-size:cover; 
+    background-position: center center;
+    
+    background-repeat: no-repeat; 
+    margin: 0; 
+    font-family: Helvetica;  
+    color: white; 
+
+   
+    
+    
+    
+  }
+
+  html, body {
+    height: 100%; 
+    margin: 0;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: -1;
+  }
+
+
+   a { border-radius: 10px; padding: 10px; margin-bottom: 15px; text-decoration: none; }
+   li { padding-bottom: 25px; }
+   h1 { color: white; justify-content: center;}
+
+   .card { 
+    width: 800px; 
+    max-width: calc(100vw - 40px);
+    min-height: 450px;;
+    flex-shrink: 0;
+    height: auto;
+    background-color: olivedrab; 
+    border-radius: 10px; 
+    overflow: hidden; 
+    padding: 5px; 
+    transition: transform 0.25s ease, box-shadow 0.25s ease; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25); 
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+    scroll-snap-align: center;
+    display: flex;
+    flex-direction: row;
+    
+    align-items: center;
+    text-align: left;
+    box-sizing: border-box;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    
+    gap: 20px; 
+    margin: 0 auto;
+
+    padding: 20px;
+
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+
+    touch-action: pan-x pan-y;
+
+    
+
+  }
+   .card:hover { 
+    transform: translateY(-10px) scale(1.03); 
+    box-shadow: 0 18px 50px rgba(0,0,0,0.4); 
+    
+  }
+   
+  
+   .card-container { 
+    margin-top: 20px; 
+    display: flex; 
+    
+    flex-wrap: nowrap; 
+    
+    gap: 40px;
+    
+    padding: 0 max(20px, calc(50vw - 400px));
+    padding-bottom: 20px;
+    
+  }
+
+  .nav a:visited {
+  color: white;
+}
+
+
+  .screenshots { width: 48%; max-width: 220px; flex-shrink: 0; }
+  /* Match the rendered image boxes to the screenshots' 1290:2796 proportions. */
+  img.screenshots { max-width: calc(425px * 1290 / 2796); }
+  img.screenshots,
+  .screenshot-stack img {
+    display: block;
+    height: auto;
+    border-radius: 12% / 5.54%;
+  }
+
+  .screenshot-gallery { display: grid; justify-items: center; }
+  .screenshot-stack { display: grid; width: min(100%, calc(min(390px, 49vh) * 1290 / 2796)); }
+  .screenshot-stack img {
+    grid-area: 1 / 1;
+    width: 100%;
+    opacity: 1;
+    transition: opacity 300ms ease;
+  }
+  .screenshot-stack img[aria-hidden="true"] { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .screenshot-stack img { transition: none; }
+  }
+
+   .title_area { 
+    text-align: center; 
+    margin: 20px auto 0 auto;
+    box-sizing: border-box;
+    width: calc(100vw - 40px);
+    max-width: 800px;
+    padding: 20px;
+
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); 
+    background: rgba(255, 255, 255, 0.2); 
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px); 
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    
+  }
+   
+   .nav { 
+    text-align: center; 
+    margin-top: 40px; 
+    align-items: center;
+    display: flex; 
+    justify-content: center;
+    gap: 15px;
+    padding-right: 10px;
+    padding-left: 10px; 
+  }
+   
+   .nav a { 
+    display: inline-block; 
+    background: rgba(255, 255, 255, 0.40);
+    backdrop-filter: blur(14px); 
+    -webkit-backdrop-filter: blur(12px); 
+    transition: transform 0.2s ease, background-color 0.2s ease; 
+    padding: 10px 20px; 
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    transition: transform 0.5s ease, background-color 0.5s ease;
+}
+  
+
+   .nav a:hover { background: rgba(205, 255, 255, 0.40); transform: translateY(-5px);}
+   .bottom_page_paragraph { text-align: center; color: aquamarine; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); }
+
+   .appstorebutton img  { width: 130px; height: 40px;  border-radius: 8px; }
+   .nav .appstorebutton { width: 130px; height: 40px; background: none !important; backdrop-filter: none !important; border: none !important; padding: 0 !important; align-items: center; }
+  
+  .appstorebutton .img-hover { display: none; }
+
+  .appstorebutton:hover img:not(.img-hover) { display: none; }
+
+  .appstorebutton:hover .img-hover { display: block; }
+
+  .card-scroll { 
+    margin-top: 40px;
+    height: 62vh; 
+    width: 100%;
+    overflow-x: auto; 
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory; 
+    flex-wrap: nowrap;
+    
+    -webkit-overflow-scrolling: touch;
+    
+    scroll-behavior: smooth; 
+    display: flex;
+    
+    justify-content: flex-start;
+    box-sizing: border-box;
+
+    touch-action: pan-x;
+
+    scrollbar-width: none;
+   
+  }
+
+
+   .card-scroll::-webkit-scrollbar {
+    height: 8px;
+    display:none;
+   }
+   .card-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px; 
+   }
+
+
+   .card-content ul, .card-content ol {
+  margin: 0;
+  padding-left: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+  .card-content li {
+    padding-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  @media (max-width: 500px) {
+    .card {
+      height: 100%;
+      min-height: 0;
+      padding: 12px;
+      gap: 12px;
+    }
+
+    .card-content {
+      font-size: 11px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      padding-bottom: 10px;
+    }
+
+    .card-content h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .card-content li {
+      font-size: 11px;
+      line-height: 1.15;
+      padding-bottom: 6px;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+
+  .card:hover {
+
+    transform: translateY(-10px) scale(1.03);
+
+  }
+  }
+  
+  .policy-card {
+  display: none;
+  width: 100%;
+  max-width: 800px;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 60px auto 20px auto;
+
+  box-sizing: border-box;
+  width: calc(100vw - 40px);
+
+  min-height: auto !important;
+  height: auto !important;
+  padding: 20px;
+
+  
+}
+
+.policy-close-row {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 5px 15px;
+  font-size: 14px;
+  margin: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-decoration: none;
+  color: white;
+  text-shadow: none !important;
+  transition: transform 0.5s ease, background-color 0.5s ease;
+
+}
+
+.close-btn:hover {
+  background: rgba(205, 255, 255, 0.40);
+  transform: translateY(-5px);
+}
+
+.policy-scroll-area {
+  width: 100%;
+  overflow-y: auto;
+  max-height: 60vh;
+
+  padding-bottom: 0 !important;
+}
+
+.policy-scroll-area p:last-child {
+  margin-bottom: 0 !important;
+}
+
+#privacy-policy:target,
+#terms-of-service:target {
+  display: flex;
+}
+
+body:has(#privacy-policy:target) #carousel,
+body:has(#terms-of-service:target) #carousel {
+  display: none;
+}
+
+
+
+
+  </style>
+
+</head>
+<body>
+
+
+  <div class="title_area">
+    <h1>Track</h1>
+  <h3>Keep track of your finances.</h3>
+  <p>Track your goals, stocks, crypto and bullion, items, interest, spending, bills and checking offline on device. With history lists, you can keep track of your assets and spending over time.</p>
+    <p>When you want updated market prices, tap Refresh. FinTrack fetches available prices automatically with an internet connection. Stock price refresh requires your own Alpaca API credentials.</p>
+    <p>You can keep tracking offline and enter prices manually for stock, crypto and bullion.</p>
+</div>
+
+
+ <div class="nav">
+  <div class="appstorebutton" hidden>
+<a href="https://apple.com" class="appstorebutton">
+    <img src="./appstore/appstoreblack.jpg" alt="Download on Appstore">
+    <img src="./appstore/appstore.jpg" class="img-hover" alt="Download on Appstore">
+  </a>  
+</div>
+
+  <a href="#privacy-policy">Privacy Policy</a>
+  <a href="#terms-of-service">Terms of Service</a>
+ </div>
+
+  <div id="privacy-policy" class="policy-card card">
+  <div class="policy-close-row">
+    <a href="#" class="close-btn">✕ Close</a>
+  </div>
+  <div class="card-content policy-scroll-area">
+    <h2>FinTra - Privacy Policy</h2>
+    <p><strong>Last Updated: 06/25/2026</strong></p>
+    
+    <h3>1. Introduction</h3>
+    <p>This Privacy Policy governs the manner in which the Financial Tracker ("FinTra" or "the App") collects, uses, maintains, and discloses information. Our foundational principle is privacy by design; your financial data is strictly your property.</p>
+    
+    <h3>2. Data Collection and Local Storage</h3>
+    <p>All personal information, portfolio details, debts, budgets, financial data, and application settings entered into the App are stored solely and securely stored and encrypted, if using a password on device. We do not host proprietary servers, nor do we collect, process, store, or transmit your personal financial information to any external databases. A name is collected at app first usage, that information is stored in app data.</p>
+    
+    <h3>3. Data Portability and User Control</h3>
+    <p>You retain absolute control over your data. The App includes functionality enabling you to export and transfer your portfolio files to external environments. Please note that upon exporting, the subsequent security, storage, and privacy of those files become your sole responsibility.</p>
+    
+    <h3>4. Third-Party Services and API Integrations</h3>
+    <p>To provide real-time portfolio valuations and currency conversions, the App requires an internet connection strictly to retrieve current market pricing and exchange rates. We integrate with the following third-party APIs for this explicit purpose:</p>
+    <ul>
+      <li>Alpaca API (equities and stock pricing) found at https://alpaca.markets/</li>
+      <li>Coinlore (cryptocurrency pricing) found at https://www.coinlore.com/</li>
+      <li>GoldAPI (precious metals pricing) found at https://gold-api.com/</li>
+      <li>ExchangeRate-API (currency conversion and exchange rates) found at https://www.exchangerate-api.com/</li>
+    </ul>
+    <p>During these network requests, the App transmits only the minimum necessary data, such as asset ticker symbols, identifiers, or currency codes. Absolutely no personally identifiable information (PII), transaction histories, or account balances are transmitted to these third-party services. However, your IP address may be exposed during standard network routing. We strongly encourage you to review the individual privacy policies of Alpaca, Coinlore, GoldAPI, and ExchangeRate-API for further details regarding their specific data practices.</p>
+    
+    <h3>5. Analytics and Diagnostic Data</h3>
+    <p>The App strictly prohibits the use of third-party analytics, tracking pixels, or advertising frameworks. Any diagnostic data or crash reports generated are limited to those explicitly authorized and collected via your device's native operating system (e.g., Apple App Store or Google Play Store analytics).</p>
+    
+    <h3>6. Modifications to This Privacy Policy</h3>
+    <p>We reserve the right to update or modify this Privacy Policy at our discretion to reflect changes in our practices or legal obligations. Any revisions will be indicated by an updated "Last updated" date at the top of this document.</p>
+    
+    <h3>7. Children's Privacy</h3>
+    <p>The App is not intended for use by individuals under the age of 13. We do not knowingly collect personal data from children under 13. If you are a parent or guardian and believe your child has provided data, please contact us.</p>
+    
+    <h3>8. Contact Information</h3>
+    <p>For any inquiries, concerns, or requests regarding this Privacy Policy or our data handling practices, please contact application developer at: danielbbusiness22@gmail.com.</p>
+  </div>
+</div>
+
+<div id="terms-of-service" class="policy-card card">
+  <div class="policy-close-row">
+    <a href="#" class="close-btn">✕ Close</a>
+  </div>
+  <div class="card-content policy-scroll-area">
+    <h2>FinTra - Terms of Service</h2>
+    <p><strong>Last updated: 08/09/2026</strong></p>
+    
+    <h3>1. Acceptance of Terms</h3>
+    <p>By downloading, accessing, or using the FinTra software, you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use the App.</p>
+    
+    <h3>2. Description of Service</h3>
+    <p>FinTra is a personal finance tool designed to help you track assets, debts, and budgets. The App operates locally on your device and is not a financial advisory service.</p>
+    
+    <h3>3. Data Storage and Responsibility</h3>
+    <p>FinTra is designed to store all user-entered data locally on your device. We do not maintain, backup, or have access to your data.</p>
+    <ul>
+      <li>Data Loss: You are solely responsible for securing, backing up, and transferring your portfolio files. We are not liable for any data loss, device failure, corruption, or unauthorized access to your device.</li>
+      <li>Data Transfer: The App provides features to export your data. Once exported, the security of that data is your responsibility.</li>
+    </ul>
+    
+    <h3>4. Third-Party Services and Market Data</h3>
+    <p>FinTra utilizes third-party APIs (Alpaca, Coinlore, and Gold-API) solely to fetch current market prices for stocks, cryptocurrencies, and precious metals.</p>
+    <ul>
+      <li>Accuracy: We do not guarantee the accuracy, completeness, or timeliness of the pricing data provided by these third-party services.</li>
+      <li>Availability: API access and market data are provided "AS IS" and "AS AVAILABLE." Access to live pricing depends on third-party APIs and your device's internet connection and is not guaranteed. We are not responsible for service interruptions, API rate limits, discontinued services, changes to third-party terms, or other availability issues. Live price refresh may be interrupted or may stop working altogether for any one or more of the Stocks, Crypto, and Bullion pages. Offline price entry remains available where supported.</li>
+    </ul>
+    
+    <h3>5. No Financial Advice</h3>
+    <p>The information provided through FinTra, including market prices and portfolio valuations, is for informational purposes only. It does not constitute financial, investment, legal, or tax advice. You should consult with a qualified professional before making any financial decisions based on data tracked in the App.</p>
+    
+    <h3>6. Disclaimer of Warranties</h3>
+    <p>The App is provided on an "AS IS" and "AS AVAILABLE" basis. We disclaim all warranties, whether express or implied, including the implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>
+    
+    <h3>7. Limitation of Liability</h3>
+    <p>To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits, revenues, or data, resulting from your use of or inability to use the App.</p>
+    
+    <h3>8. Governing Law</h3>
+    <p>These Terms shall be governed by the laws of Ohio, The United States, without regard to its conflict of law principles.</p>
+    
+    <h3>9. Intellectual Property and Acceptable Use</h3>
+    <p>All rights, title, and interest in and to the FinTra software, including its design and underlying code, remain the exclusive property of the developer. You agree not to reverse-engineer, decompile, modify, hack, or otherwise attempt to extract the source code of the App, nor use the App for any unlawful purpose.</p>
+    
+    <h3>10. Contact Us</h3>
+    <p>If you have any questions about these Terms, please contact us at: danielbbusiness22@gmail.com.</p>
+  </div>
+</div>
+
+
+  <div class="card-scroll" id="carousel">
+  <div class="card-container">
+
+    <div class="card">
+    <div class="screenshots screenshot-gallery">
+      <div class="screenshot-stack">
+        <img src="./screenshots/categories%201.png" alt="Planning screen with goals, budget and bills" aria-hidden="false">
+        <img src="./screenshots/categories%202.png" alt="Finance screen with interest, credit score and lent money" aria-hidden="true">
+      </div>
+    </div>
+      <div class="card-content">
+    <h3>Categories</h3>
+    <ul>
+    <li>Summary gives you a view of your total net worth, along with breakdowns for each category.</li>
+    <li>Goals can be set and followed through with</li>
+    <li>Stocks, Cryptocurrencies and Bullion can be tracked, with price history and profit/loss charts.</li>
+    <li>Items can be tracked</li>
+    <li>Cash/Coins(s) can be tracked</li>
+    <li>Interest can be tracked for savings accounts and debt accounts.</li>
+    <li>Budget and Spending can be tracked, allowing the tracking of your purchases.</li>
+    <li>Bill(s) can be tracked, allowing for a place to see your recurring payments.</li>
+    <li>Checking can be tracked, allowing you to input information regarding your current liquid cash.</li>
+    </ul>
+    </div>
+    </div>
+
+
+     <div class="card">
+    <div class="screenshots screenshot-gallery">
+      <div class="screenshot-stack">
+        <img src="./screenshots/history%201.png" alt="Monthly bills history with spending totals" aria-hidden="false">
+        <img src="./screenshots/history%202.png" alt="Details for a single bill history entry" aria-hidden="true">
+      </div>
+    </div>
+    <div class="card-content">
+    <h3>History</h3>
+    <p>All pages have an added and removed history list, for detailed tracking of your additions and removals allowing the changing of added/removed entry date(s) and note additions for specific entries.</p>
+    </div>
+    </div>
+  
+    <div class="card">
+    <img class="screenshots" src="./screenshots/details.png" alt="Coca-Cola stock details with a price history chart">
+    <div class="card-content">
+    <h3>Details</h3>
+    <p>Each entry has a details page, where you will find useful information, such as profit/loss, total investment, total investment value, along with charts, prices, quantity information, added and removed history list buttons and news button(on stock, crypto and bullion only), also can see the transfers button on interest page debt details and on crypto details pages.</p>
+    </div>
+    </div>
+
+
+     
+     
+    
+    
+</div>
+
+</div>
+
+  
+ 
+
+    <script>
+  const carousel = document.getElementById('carousel');
+  const screenshotStacks = carousel.querySelectorAll('.screenshot-stack');
+  setInterval(() => {
+    if (document.hidden) return;
+
+    screenshotStacks.forEach(stack => {
+      const [first, second] = stack.querySelectorAll('img');
+      const showingFirst = first.getAttribute('aria-hidden') === 'false';
+
+      first.setAttribute('aria-hidden', String(showingFirst));
+      second.setAttribute('aria-hidden', String(!showingFirst));
+    });
+  }, 3000);
+
+  let scrollInterval;
+
+  function startAutoScroll() {
+    clearInterval(scrollInterval);
+    scrollInterval = setInterval(() => {
+      if (carousel.contains(document.activeElement) ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const cardWidth = carousel.querySelector('.card').offsetWidth;
+      const gap = 40; 
+      const step = cardWidth + gap;
+      
+      
+      if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 10) {
+        
+        carousel.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        
+        carousel.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    }, 4000); 
+  }
+
+  function stopAutoScroll() {
+    clearInterval(scrollInterval);
+  }
+
+ 
+  startAutoScroll();
+
+  
+  carousel.addEventListener('mouseenter', stopAutoScroll);
+  carousel.addEventListener('mouseleave', startAutoScroll);
+  carousel.addEventListener('touchstart', stopAutoScroll, { passive: true });
+  carousel.addEventListener('touchend', startAutoScroll);
+  carousel.addEventListener('touchcancel', startAutoScroll);
+
+
+  const container = document.querySelector('.card-scroll');
+
+let startX = 0;
+
+let startY = 0;
+
+let moved = false;
+
+container.addEventListener('touchstart', (e) => {
+
+  const t = e.touches[0];
+
+  startX = t.clientX;
+
+  startY = t.clientY;
+
+  moved = false;
+
+});
+
+container.addEventListener('touchmove', (e) => {
+
+  const t = e.touches[0];
+
+  const dx = Math.abs(t.clientX - startX);
+
+  const dy = Math.abs(t.clientY - startY);
+
+  if (dx > 5 || dy > 5) {
+
+    moved = true;
+
+  }
+
+});
+
+container.addEventListener('click', (e) => {
+
+  if (moved && e.detail !== 0) {
+
+    e.preventDefault();
+
+    e.stopPropagation();
+
+  }
+
+}, true);
+</script>
+
+</body>
+</html>
